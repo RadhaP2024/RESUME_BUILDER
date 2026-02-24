@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block title %}Choose Template - Resume Builder{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Choose Your Template</h1>
+        <p class="lead text-muted">Select a professional template for your resume</p>
+    </div>
+    
+    <div class="row">
+        <!-- Modern Template -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-lg template-card {% if resume.template == 'modern' %}selected{% endif %}">
+                <div class="card-body text-center p-4">
+                    <div class="template-preview mb-4">
+                        <i class="fas fa-file-alt fa-4x text-primary"></i>
+                    </div>
+                    <h4 class="fw-bold">Modern</h4>
+                    <p class="text-muted small">Clean and contemporary design with a focus on skills and experience.</p>
+                    <div class="features mb-3">
+                        <span class="badge bg-light text-dark me-1">ATS-Friendly</span>
+                        <span class="badge bg-light text-dark me-1">2 Columns</span>
+                        <span class="badge bg-light text-dark">Skills Focus</span>
+                    </div>
+                    <a href="?template=modern" class="btn btn-outline-primary w-100">Select Modern</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Classic Template -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-lg template-card {% if resume.template == 'classic' %}selected{% endif %}">
+                <div class="card-body text-center p-4">
+                    <div class="template-preview mb-4">
+                        <i class="fas fa-file-pdf fa-4x text-success"></i>
+                    </div>
+                    <h4 class="fw-bold">Classic</h4>
+                    <p class="text-muted small">Traditional format preferred by senior professionals and executives.</p>
+                    <div class="features mb-3">
+                        <span class="badge bg-light text-dark me-1">Traditional</span>
+                        <span class="badge bg-light text-dark me-1">1 Column</span>
+                        <span class="badge bg-light text-dark">Executive</span>
+                    </div>
+                    <a href="?template=classic" class="btn btn-outline-success w-100">Select Classic</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Creative Template -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-lg template-card {% if resume.template == 'creative' %}selected{% endif %}">
+                <div class="card-body text-center p-4">
+                    <div class="template-preview mb-4">
+                        <i class="fas fa-paint-brush fa-4x text-info"></i>
+                    </div>
+                    <h4 class="fw-bold">Creative</h4>
+                    <p class="text-muted small">Stand out with unique design elements for creative industries.</p>
+                    <div class="features mb-3">
+                        <span class="badge bg-light text-dark me-1">Design</span>
+                        <span class="badge bg-light text-dark me-1">Colorful</span>
+                        <span class="badge bg-light text-dark">Portfolio</span>
+                    </div>
+                    <a href="?template=creative" class="btn btn-outline-info w-100">Select Creative</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Minimal Template -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-lg template-card {% if resume.template == 'minimal' %}selected{% endif %}">
+                <div class="card-body text-center p-4">
+                    <div class="template-preview mb-4">
+                        <i class="fas fa-minus-circle fa-4x text-secondary"></i>
+                    </div>
+                    <h4 class="fw-bold">Minimal</h4>
+                    <p class="text-muted small">Clean, simple, and elegant design that focuses on content.</p>
+                    <div class="features mb-3">
+                        <span class="badge bg-light text-dark me-1">Clean</span>
+                        <span class="badge bg-light text-dark me-1">Simple</span>
+                        <span class="badge bg-light text-dark">Elegant</span>
+                    </div>
+                    <a href="?template=minimal" class="btn btn-outline-secondary w-100">Select Minimal</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Executive Template -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-lg template-card {% if resume.template == 'executive' %}selected{% endif %}">
+                <div class="card-body text-center p-4">
+                    <div class="template-preview mb-4">
+                        <i class="fas fa-briefcase fa-4x text-warning"></i>
+                    </div>
+                    <h4 class="fw-bold">Executive</h4>
+                    <p class="text-muted small">Professional format designed for senior leadership positions.</p>
+                    <div class="features mb-3">
+                        <span class="badge bg-light text-dark me-1">Leadership</span>
+                        <span class="badge bg-light text-dark me-1">Achievements</span>
+                        <span class="badge bg-light text-dark">Executive</span>
+                    </div>
+                    <a href="?template=executive" class="btn btn-outline-warning w-100">Select Executive</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- AI Enhancement Feature -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card bg-light border-0">
+                <div class="card-body p-4 text-center">
+                    <i class="fas fa-robot fa-2x text-primary mb-3"></i>
+                    <h5>All Templates Support AI Enhancement</h5>
+                    <p class="text-muted">Every template comes with AI-powered content suggestions to help you write better bullet points.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .template-card {
+        transition: transform 0.3s, box-shadow 0.3s;
+        cursor: pointer;
+    }
+    .template-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 30px 60px rgba(0,0,0,0.2) !important;
+    }
+    .template-card.selected {
+        border: 3px solid #007bff;
+        transform: scale(1.02);
+    }
+    .template-preview {
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+{% endblock %}

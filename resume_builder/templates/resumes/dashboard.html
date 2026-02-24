@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Resume Builder{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="display-5 fw-bold">My Resumes</h1>
+                    <p class="lead text-muted">Manage and edit your professional resumes</p>
+                </div>
+                <a href="{% url 'resume_create' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-plus-circle me-2"></i>Create New Resume
+                </a>
+            </div>
+            <hr>
+        </div>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="row mb-5">
+        <div class="col-md-4 mb-3">
+            <div class="card bg-primary-gradient text-white border-0 shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white-50">Total Resumes</h6>
+                            <h2 class="display-6 mb-0">{{ resumes.count }}</h2>
+                        </div>
+                        <i class="fas fa-file-alt fa-3x text-white-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-3">
+            <div class="card bg-success-gradient text-white border-0 shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white-50">Public Resumes</h6>
+                            <h2 class="display-6 mb-0">{{ resumes.public.count|default:0 }}</h2>
+                        </div>
+                        <i class="fas fa-globe fa-3x text-white-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-3">
+            <div class="card bg-info-gradient text-white border-0 shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white-50">Last Updated</h6>
+                            <h6 class="mb-0">{{ resumes.first.updated_at|date:"M d, Y"|default:"Never" }}</h6>
+                        </div>
+                        <i class="fas fa-clock fa-3x text-white-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Resumes Grid -->
+    {% if resumes %}
+        <div class="row">
+            {% for resume in resumes %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 border-0 shadow-lg hover-card">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h5 class="card-title fw-bold mb-0">{{ resume.title }}</h5>
+                                <span class="badge bg-primary">{{ resume.get_template_display }}</span>
+                            </div>
+                            
+                            <p class="card-text text-muted small mb-3">
+                                <i class="far fa-clock me-1"></i>Updated: {{ resume.updated_at|date:"M d, Y" }}
+                            </p>
+                            
+                            <div class="mb-3">
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <span class="badge bg-light text-dark">
+                                        <i class="fas fa-briefcase me-1"></i>{{ resume.experiences.count }} Exp
+                                    </span>
+                                    <span class="badge bg-light text-dark">
+                                        <i class="fas fa-graduation-cap me-1"></i>{{ resume.education.count }} Edu
+                                    </span>
+                                    <span class="badge bg-light text-dark">
+                                        <i class="fas fa-code me-1"></i>{{ resume.skills.count }} Skills
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between">
+                                <div class="btn-group">
+                                    <a href="{% url 'resume_preview' resume.id %}" class="btn btn-sm btn-outline-primary" title="Preview">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="{% url 'resume_edit' resume.id %}" class="btn btn-sm btn-outline-success" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="{% url 'download_pdf' resume.id %}" class="btn btn-sm btn-outline-danger" title="Download PDF">
+                                        <i class="fas fa-download"></i>
+                                    </a>
+                                </div>
+                                
+                                {% if resume.shareable_link %}
+                                <button class="btn btn-sm btn-outline-secondary" onclick="copyLink('{{ resume.shareable_link }}')" title="Copy Share Link">
+                                    <i class="fas fa-link"></i>
+                                </button>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <!-- Empty State -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card border-0 shadow-lg text-center py-5">
+                    <div class="card-body">
+                        <i class="fas fa-file-alt fa-4x text-muted mb-3"></i>
+                        <h3 class="fw-bold">No Resumes Yet</h3>
+                        <p class="lead text-muted mb-4">Create your first professional resume now and get started!</p>
+                        <a href="{% url 'resume_create' %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-plus-circle me-2"></i>Create Your First Resume
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<!-- AI Enhancement Feature Card -->
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="card bg-gradient-primary text-white border-0 shadow-lg">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h4 class="fw-bold mb-3">
+                                <i class="fas fa-robot fa-2x me-3"></i>
+                                AI-Powered Enhancement
+                            </h4>
+                            <p class="lead mb-md-0">
+                                Get AI-powered suggestions to improve your resume bullet points 
+                                and make them more impactful. Click the ✨ button next to any 
+                                text field to enhance your content.
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <span class="badge bg-warning text-dark px-4 py-2 fs-6">
+                                <i class="fas fa-star me-2"></i>Free Feature
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,251 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - Resume Builder{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="container py-5">
+    <div class="row min-vh-75 align-items-center">
+        <div class="col-lg-6 mx-auto text-center">
+            <h1 class="display-3 fw-bold mb-4 gradient-text">Build Your Professional Resume</h1>
+            <p class="lead mb-4 text-muted">Create stunning, ATS-friendly resumes in minutes with our easy-to-use resume builder. Choose from multiple templates and export to PDF.</p>
+            
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}" class="btn btn-primary btn-lg px-5 py-3 me-2">
+                    <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                </a>
+            {% else %}
+                <a href="{% url 'account_signup' %}" class="btn btn-primary btn-lg px-5 py-3 me-2">
+                    <i class="fas fa-rocket me-2"></i>Get Started Free
+                </a>
+                <a href="{% url 'account_login' %}" class="btn btn-outline-primary btn-lg px-5 py-3">
+                    <i class="fas fa-sign-in-alt me-2"></i>Login
+                </a>
+            {% endif %}
+            
+            <!-- Stats -->
+            <div class="row mt-5 pt-4">
+                <div class="col-4">
+                    <h4 class="fw-bold text-primary mb-0">10K+</h4>
+                    <small class="text-muted">Resumes Created</small>
+                </div>
+                <div class="col-4">
+                    <h4 class="fw-bold text-primary mb-0">5</h4>
+                    <small class="text-muted">Templates</small>
+                </div>
+                <div class="col-4">
+                    <h4 class="fw-bold text-primary mb-0">100%</h4>
+                    <small class="text-muted">Free to Start</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row g-4 py-5 mt-5">
+        <div class="col-12 text-center mb-4">
+            <h2 class="display-6 fw-bold">Why Choose Our Resume Builder?</h2>
+            <p class="text-muted lead">Everything you need to create the perfect resume</p>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-lg hover-card">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon-wrapper bg-primary-gradient text-white mb-4">
+                        <i class="fas fa-paint-brush fa-2x"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Professional Templates</h4>
+                    <p class="text-muted mb-0">Choose from multiple professionally designed templates that are ATS-friendly and optimized for success.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-lg hover-card">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon-wrapper bg-success-gradient text-white mb-4">
+                        <i class="fas fa-file-pdf fa-2x"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">PDF Export</h4>
+                    <p class="text-muted mb-0">Download your resume as a high-quality PDF with one click. Perfect for job applications and printing.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-lg hover-card">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon-wrapper bg-info-gradient text-white mb-4">
+                        <i class="fas fa-robot fa-2x"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">AI Enhancement</h4>
+                    <p class="text-muted mb-0">Improve your bullet points with AI-powered suggestions. Make your experience stand out to recruiters.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="row py-5 mt-4">
+        <div class="col-12 text-center mb-5">
+            <h2 class="display-6 fw-bold">How It Works</h2>
+            <p class="text-muted lead">Create your resume in three simple steps</p>
+        </div>
+        
+        <div class="col-md-4 text-center mb-4">
+            <div class="step-number mx-auto mb-4">1</div>
+            <h5 class="fw-bold">Create Account</h5>
+            <p class="text-muted">Sign up for free and access your personal dashboard</p>
+        </div>
+        
+        <div class="col-md-4 text-center mb-4">
+            <div class="step-number mx-auto mb-4">2</div>
+            <h5 class="fw-bold">Fill Your Details</h5>
+            <p class="text-muted">Add your work experience, education, skills, and projects</p>
+        </div>
+        
+        <div class="col-md-4 text-center mb-4">
+            <div class="step-number mx-auto mb-4">3</div>
+            <h5 class="fw-bold">Download & Share</h5>
+            <p class="text-muted">Choose a template and download your professional resume</p>
+        </div>
+    </div>
+
+    <!-- Template Preview Section -->
+    <div class="row py-5 bg-light rounded-4">
+        <div class="col-12 text-center mb-5">
+            <h2 class="display-6 fw-bold">Choose From Multiple Templates</h2>
+            <p class="text-muted lead">ATS-friendly designs that get you noticed</p>
+        </div>
+        
+        <div class="col-md-2 col-4 mb-3">
+            <div class="template-preview text-center">
+                <div class="template-icon mb-2">📄</div>
+                <small>Modern</small>
+            </div>
+        </div>
+        <div class="col-md-2 col-4 mb-3">
+            <div class="template-preview text-center">
+                <div class="template-icon mb-2">📋</div>
+                <small>Classic</small>
+            </div>
+        </div>
+        <div class="col-md-2 col-4 mb-3">
+            <div class="template-preview text-center">
+                <div class="template-icon mb-2">🎨</div>
+                <small>Creative</small>
+            </div>
+        </div>
+        <div class="col-md-2 col-4 mb-3">
+            <div class="template-preview text-center">
+                <div class="template-icon mb-2">✨</div>
+                <small>Minimal</small>
+            </div>
+        </div>
+        <div class="col-md-2 col-4 mb-3">
+            <div class="template-preview text-center">
+                <div class="template-icon mb-2">👔</div>
+                <small>Executive</small>
+            </div>
+        </div>
+        <div class="col-md-2 col-4 mb-3">
+            <div class="template-preview text-center">
+                <div class="template-icon mb-2">📊</div>
+                <small>Professional</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="row py-5">
+        <div class="col-lg-8 mx-auto text-center">
+            <div class="card bg-primary-gradient text-white p-5 border-0">
+                <h3 class="mb-4">Ready to build your professional resume?</h3>
+                <p class="lead mb-4">Join thousands of job seekers who have successfully created their resumes with us.</p>
+                {% if not user.is_authenticated %}
+                    <div>
+                        <a href="{% url 'account_signup' %}" class="btn btn-light btn-lg px-5">
+                            <i class="fas fa-rocket me-2"></i>Get Started Now
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .gradient-text {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    .bg-primary-gradient {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .bg-success-gradient {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    }
+    
+    .bg-info-gradient {
+        background: linear-gradient(135deg, #17a2b8 0%, #0dcaf0 100%);
+    }
+    
+    .feature-icon-wrapper {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    
+    .hover-card {
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .hover-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15) !important;
+    }
+    
+    .step-number {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+        box-shadow: 0 10px 20px rgba(102,126,234,0.3);
+    }
+    
+    .template-preview {
+        padding: 15px;
+        border-radius: 10px;
+        background: white;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+    }
+    
+    .template-preview:hover {
+        transform: scale(1.05);
+    }
+    
+    .template-icon {
+        font-size: 2rem;
+    }
+    
+    .min-vh-75 {
+        min-height: 75vh;
+    }
+</style>
+{% endblock %}

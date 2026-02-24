@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ resume.full_name }} - Resume{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    {% if not is_public %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-eye me-2 text-primary"></i>Preview Mode</h5>
+                    <div>
+                        <a href="{% url 'resume_edit' resume.id %}" class="btn btn-outline-primary me-2">
+                            <i class="fas fa-edit me-2"></i>Edit
+                        </a>
+                        <a href="{% url 'download_pdf' resume.id %}" class="btn btn-primary">
+                            <i class="fas fa-download me-2"></i>Download PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-lg border-0">
+                <div class="row g-0">
+                    <!-- Dark Sidebar -->
+                    <div class="col-md-4 bg-dark text-white p-4">
+                        <div class="text-center mb-4">
+                            <h2 class="fw-bold">{{ resume.full_name|default:resume.user.get_full_name }}</h2>
+                            <p class="text-white-50">{{ resume.user.headline|default:"Executive" }}</p>
+                        </div>
+
+                        <div class="mb-4">
+                            <h5 class="border-bottom border-white pb-2">Contact</h5>
+                            {% if resume.email %}<p class="small"><i class="fas fa-envelope me-2"></i>{{ resume.email }}</p>{% endif %}
+                            {% if resume.phone %}<p class="small"><i class="fas fa-phone me-2"></i>{{ resume.phone }}</p>{% endif %}
+                            {% if resume.location %}<p class="small"><i class="fas fa-map-marker-alt me-2"></i>{{ resume.location }}</p>{% endif %}
+                        </div>
+
+                        <!-- Skills -->
+                        {% if skills %}
+                        <div class="mb-4">
+                            <h5 class="border-bottom border-white pb-2">Core Competencies</h5>
+                            {% for skill in skills %}
+                            <div class="mb-2">
+                                <span class="small">{{ skill.name }}</span>
+                                <div class="progress bg-secondary" style="height: 3px;">
+                                    <div class="progress-bar bg-warning" style="width: {{ skill.proficiency }}%;"></div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <!-- Languages -->
+                        {% if languages %}
+                        <div class="mb-4">
+                            <h5 class="border-bottom border-white pb-2">Languages</h5>
+                            {% for lang in languages %}
+                            <p class="small mb-1"><span class="fw-bold">{{ lang.name }}:</span> {{ lang.get_proficiency_display }}</p>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Main Content -->
+                    <div class="col-md-8 p-4">
+                        <!-- Summary -->
+                        {% if resume.professional_summary %}
+                        <div class="mb-4">
+                            <h4 class="text-dark border-bottom pb-2">Executive Summary</h4>
+                            <p class="lead small">{{ resume.professional_summary }}</p>
+                        </div>
+                        {% endif %}
+
+                        <!-- Experience -->
+                        {% if experiences %}
+                        <div class="mb-4">
+                            <h4 class="text-dark border-bottom pb-2">Professional Experience</h4>
+                            {% for exp in experiences %}
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="fw-bold mb-0">{{ exp.job_title }}</h5>
+                                    <span class="badge bg-secondary">{{ exp.start_date|date:"Y" }} - {% if exp.is_current %}Present{% else %}{{ exp.end_date|date:"Y" }}{% endif %}</span>
+                                </div>
+                                <h6 class="text-primary mb-2">{{ exp.company }}</h6>
+                                <p class="small text-muted">{{ exp.description }}</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <!-- Education -->
+                        {% if education %}
+                        <div class="mb-4">
+                            <h4 class="text-dark border-bottom pb-2">Education</h4>
+                            {% for edu in education %}
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="fw-bold">{{ edu.degree }}</h6>
+                                    <span class="badge bg-light text-dark">{{ edu.start_date|date:"Y" }} - {% if edu.is_current %}Present{% else %}{{ edu.end_date|date:"Y" }}{% endif %}</span>
+                                </div>
+                                <p class="small text-muted mb-0">{{ edu.institution }}</p>
+                                {% if edu.grade %}<p class="small text-muted">Grade: {{ edu.grade }}</p>{% endif %}
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <!-- Certifications -->
+                        {% if certifications %}
+                        <div class="mb-4">
+                            <h4 class="text-dark border-bottom pb-2">Certifications</h4>
+                            {% for cert in certifications %}
+                            <div class="mb-2">
+                                <span class="fw-bold">{{ cert.name }}</span>
+                                <span class="text-muted small"> - {{ cert.issuing_organization }} ({{ cert.issue_date|date:"Y" }})</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

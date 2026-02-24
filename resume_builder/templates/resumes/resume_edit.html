@@ -1,0 +1,257 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Edit Resume - Resume Builder{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="display-5">Edit Resume: {{ resume.title }}</h1>
+            <p class="lead text-muted">Fill in your details below</p>
+            <hr>
+        </div>
+    </div>
+
+    <form method="post" class="mb-5">
+        {% csrf_token %}
+        
+        <!-- Main Resume Form -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Basic Information</h5>
+            </div>
+            <div class="card-body">
+                {{ form|crispy }}
+            </div>
+        </div>
+
+        <!-- Work Experience Section -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-briefcase me-2"></i>Work Experience</h5>
+                <button type="button" class="btn btn-sm btn-light" onclick="addForm('experience')">
+                    <i class="fas fa-plus me-1"></i>Add Experience
+                </button>
+            </div>
+            <div class="card-body">
+                {{ experience_formset.management_form }}
+                <div id="experience-forms">
+                    {% for form in experience_formset %}
+                        <div class="experience-form border rounded p-3 mb-3">
+                            {{ form|crispy }}
+                            {% if form.instance.pk %}
+                                <div class="form-check">
+                                    <input type="checkbox" name="{{ form.DELETE.html_name }}" class="form-check-input" id="{{ form.DELETE.id_for_label }}">
+                                    <label class="form-check-label text-danger" for="{{ form.DELETE.id_for_label }}">Delete this experience</label>
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Education Section -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-graduation-cap me-2"></i>Education</h5>
+                <button type="button" class="btn btn-sm btn-light" onclick="addForm('education')">
+                    <i class="fas fa-plus me-1"></i>Add Education
+                </button>
+            </div>
+            <div class="card-body">
+                {{ education_formset.management_form }}
+                <div id="education-forms">
+                    {% for form in education_formset %}
+                        <div class="education-form border rounded p-3 mb-3">
+                            {{ form|crispy }}
+                            {% if form.instance.pk %}
+                                <div class="form-check">
+                                    <input type="checkbox" name="{{ form.DELETE.html_name }}" class="form-check-input" id="{{ form.DELETE.id_for_label }}">
+                                    <label class="form-check-label text-danger" for="{{ form.DELETE.id_for_label }}">Delete this education</label>
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-warning text-dark d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-code me-2"></i>Skills</h5>
+                <button type="button" class="btn btn-sm btn-dark" onclick="addForm('skill')">
+                    <i class="fas fa-plus me-1"></i>Add Skill
+                </button>
+            </div>
+            <div class="card-body">
+                {{ skill_formset.management_form }}
+                <div id="skill-forms" class="row">
+                    {% for form in skill_formset %}
+                        <div class="col-md-6 skill-form mb-3">
+                            <div class="border rounded p-3">
+                                {{ form|crispy }}
+                                {% if form.instance.pk %}
+                                    <div class="form-check">
+                                        <input type="checkbox" name="{{ form.DELETE.html_name }}" class="form-check-input" id="{{ form.DELETE.id_for_label }}">
+                                        <label class="form-check-label text-danger" for="{{ form.DELETE.id_for_label }}">Delete</label>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Section -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-project-diagram me-2"></i>Projects</h5>
+                <button type="button" class="btn btn-sm btn-light" onclick="addForm('project')">
+                    <i class="fas fa-plus me-1"></i>Add Project
+                </button>
+            </div>
+            <div class="card-body">
+                {{ project_formset.management_form }}
+                <div id="project-forms">
+                    {% for form in project_formset %}
+                        <div class="project-form border rounded p-3 mb-3">
+                            {{ form|crispy }}
+                            {% if form.instance.pk %}
+                                <div class="form-check">
+                                    <input type="checkbox" name="{{ form.DELETE.html_name }}" class="form-check-input" id="{{ form.DELETE.id_for_label }}">
+                                    <label class="form-check-label text-danger" for="{{ form.DELETE.id_for_label }}">Delete this project</label>
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Certifications Section -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-certificate me-2"></i>Certifications</h5>
+                <button type="button" class="btn btn-sm btn-light" onclick="addForm('certification')">
+                    <i class="fas fa-plus me-1"></i>Add Certification
+                </button>
+            </div>
+            <div class="card-body">
+                {{ certification_formset.management_form }}
+                <div id="certification-forms">
+                    {% for form in certification_formset %}
+                        <div class="certification-form border rounded p-3 mb-3">
+                            {{ form|crispy }}
+                            {% if form.instance.pk %}
+                                <div class="form-check">
+                                    <input type="checkbox" name="{{ form.DELETE.html_name }}" class="form-check-input" id="{{ form.DELETE.id_for_label }}">
+                                    <label class="form-check-label text-danger" for="{{ form.DELETE.id_for_label }}">Delete this certification</label>
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Languages Section -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-language me-2"></i>Languages</h5>
+                <button type="button" class="btn btn-sm btn-light" onclick="addForm('language')">
+                    <i class="fas fa-plus me-1"></i>Add Language
+                </button>
+            </div>
+            <div class="card-body">
+                {{ language_formset.management_form }}
+                <div id="language-forms" class="row">
+                    {% for form in language_formset %}
+                        <div class="col-md-6 language-form mb-3">
+                            <div class="border rounded p-3">
+                                {{ form|crispy }}
+                                {% if form.instance.pk %}
+                                    <div class="form-check">
+                                        <input type="checkbox" name="{{ form.DELETE.html_name }}" class="form-check-input" id="{{ form.DELETE.id_for_label }}">
+                                        <label class="form-check-label text-danger" for="{{ form.DELETE.id_for_label }}">Delete</label>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Buttons -->
+        <div class="d-flex justify-content-between mt-4">
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary btn-lg">
+                <i class="fas fa-times me-2"></i>Cancel
+            </a>
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="fas fa-save me-2"></i>Save Changes
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+function addForm(type) {
+    const forms = document.getElementById(`${type}-forms`);
+    if (!forms) return;
+    
+    const totalForms = document.getElementById(`id_${type}-TOTAL_FORMS`);
+    const formNum = forms.children.length;
+    
+    // Get the last form and clone it
+    const lastForm = forms.lastElementChild;
+    if (!lastForm) return;
+    
+    const newForm = lastForm.cloneNode(true);
+    
+    // Update form indices
+    const formRegex = RegExp(`${type}-\\d+-`, 'g');
+    newForm.innerHTML = newForm.innerHTML.replace(formRegex, `${type}-${formNum}-`);
+    
+    // Clear input values
+    newForm.querySelectorAll('input:not([type=checkbox]), textarea').forEach(input => {
+        input.value = '';
+    });
+    newForm.querySelectorAll('select').forEach(select => {
+        select.selectedIndex = 0;
+    });
+    
+    // Remove delete checkbox for new forms
+    const deleteCheckbox = newForm.querySelector('.form-check');
+    if (deleteCheckbox) {
+        deleteCheckbox.remove();
+    }
+    
+    // Append the new form
+    forms.appendChild(newForm);
+    
+    // Update total forms count
+    if (totalForms) {
+        totalForms.value = formNum + 1;
+    }
+}
+</script>
+
+<style>
+    .card {
+        border: none;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+    .card-header {
+        font-weight: 600;
+        padding: 15px 20px;
+    }
+    .border {
+        border-color: #dee2e6 !important;
+    }
+</style>
+{% endblock %}

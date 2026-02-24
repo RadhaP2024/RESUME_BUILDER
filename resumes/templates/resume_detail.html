@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ resume.title }} - Preview{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Actions Bar -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <h5 class="mb-0"><i class="fas fa-eye me-2 text-primary"></i>Preview Mode</h5>
+                        <div class="btn-group">
+                            <a href="{% url 'resume_edit' resume.id %}" class="btn btn-outline-primary">
+                                <i class="fas fa-edit me-2"></i>Edit
+                            </a>
+                            <a href="{% url 'template_select' resume.id %}" class="btn btn-outline-success">
+                                <i class="fas fa-palette me-2"></i>Change Template
+                            </a>
+                            <a href="{% url 'download_pdf' resume.id %}" class="btn btn-primary">
+                                <i class="fas fa-download me-2"></i>Download PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Resume Content -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Template Preview -->
+            <div class="card border-0 shadow-lg p-5">
+                <!-- Header -->
+                <div class="text-center mb-5">
+                    <h1 class="display-5 fw-bold">{{ resume.full_name|default:resume.user.get_full_name }}</h1>
+                    <p class="lead text-primary">{{ resume.user.headline|default:"Professional" }}</p>
+                    
+                    <div class="d-flex justify-content-center gap-3 flex-wrap mt-3">
+                        {% if resume.email %}
+                            <span class="badge bg-light text-dark p-2">
+                                <i class="fas fa-envelope text-primary me-1"></i>{{ resume.email }}
+                            </span>
+                        {% endif %}
+                        {% if resume.phone %}
+                            <span class="badge bg-light text-dark p-2">
+                                <i class="fas fa-phone text-success me-1"></i>{{ resume.phone }}
+                            </span>
+                        {% endif %}
+                        {% if resume.location %}
+                            <span class="badge bg-light text-dark p-2">
+                                <i class="fas fa-map-marker-alt text-danger me-1"></i>{{ resume.location }}
+                            </span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Summary -->
+                {% if resume.professional_summary %}
+                    <div class="mb-5">
+                        <h4 class="fw-bold border-bottom pb-2">Professional Summary</h4>
+                        <p class="lead">{{ resume.professional_summary }}</p>
+                        <button class="btn btn-sm btn-link text-primary" onclick="enhanceWithAI('{{ resume.professional_summary }}', 'summary')">
+                            <i class="fas fa-magic me-1"></i>Enhance with AI
+                        </button>
+                    </div>
+                {% endif %}
+                
+                <!-- Experience -->
+                {% if experiences %}
+                    <div class="mb-5">
+                        <h4 class="fw-bold border-bottom pb-2">Work Experience</h4>
+                        {% for exp in experiences %}
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h5 class="fw-bold">{{ exp.job_title }}</h5>
+                                        <h6 class="text-primary">{{ exp.company }}</h6>
+                                    </div>
+                                    <span class="badge bg-light text-dark">
+                                        {{ exp.start_date|date:"M Y" }} - 
+                                        {% if exp.is_current %}Present{% else %}{{ exp.end_date|date:"M Y" }}{% endif %}
+                                    </span>
+                                </div>
+                                <p class="mt-2">{{ exp.description }}</p>
+                                <button class="btn btn-sm btn-link text-primary" onclick="enhanceWithAI('{{ exp.description }}', 'exp-{{ exp.id }}')">
+                                    <i class="fas fa-magic me-1"></i>Enhance with AI
+                                </button>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                
+                <!-- Skills with Proficiency -->
+                {% if skills %}
+                    <div class="mb-5">
+                        <h4 class="fw-bold border-bottom pb-2">Skills</h4>
+                        <div class="row">
+                            {% for skill in skills %}
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span>{{ skill.name }}</span>
+                                        <div class="progress w-50" style="height: 8px;">
+                                            <div class="progress-bar bg-success" role="progressbar" 
+                                                 style="width: {{ skill.proficiency }}%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+                
+                <!-- Projects -->
+                {% if projects %}
+                    <div class="mb-5">
+                        <h4 class="fw-bold border-bottom pb-2">Projects</h4>
+                        {% for project in projects %}
+                            <div class="mb-4">
+                                <h5 class="fw-bold">{{ project.name }}</h5>
+                                <p>{{ project.description }}</p>
+                                <div class="mb-2">
+                                    {% for tech in project.technologies.split %}
+                                        <span class="badge bg-light text-dark me-1">{{ tech }}</span>
+                                    {% endfor %}
+                                </div>
+                                {% if project.url %}
+                                    <a href="{{ project.url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-external-link-alt me-1"></i>Live Demo
+                                    </a>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                
+                <!-- AI Enhancement Note -->
+                <div class="alert alert-info mt-4">
+                    <i class="fas fa-robot me-2"></i>
+                    <strong>AI Enhancement Available!</strong> Click the "Enhance with AI" buttons to improve your content with AI-powered suggestions.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function enhanceWithAI(text, fieldId) {
+    // Show loading state
+    const btn = event.target;
+    const originalText = btn.innerText;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Enhancing...';
+    btn.disabled = true;
+    
+    fetch('/api/enhance/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body: JSON.stringify({ text: text })
+    })
+    .then(response => response.json())
+    .then(data => {
+        alert('✨ Enhanced version ready!\n\n' + data.enhanced);
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('AI enhancement temporarily unavailable');
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+    });
+}
+</script>
+{% endblock %}
